@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Portable ~/.local/bin/handoff wrapper for the bundled handoff skill.
+set -euo pipefail
+
+SKILLS="${XDG_CONFIG_HOME:-$HOME/.config}/devin/skills"
+PY="$SKILLS/handoff/scripts/handoff.py"
+
+if [[ ! -f "$PY" ]]; then
+  PY="$(dirname "$(readlink -f "$0")")/../skills/handoff/scripts/handoff.py"
+fi
+
+rc=0
+python3 "$PY" "$@" || rc=$?
+exit "${rc:-0}"
