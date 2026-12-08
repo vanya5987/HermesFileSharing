@@ -1,0 +1,7 @@
+name = "implement_sol_high"
+description = "Implementation of approved multi-module software changes with tests and regression checks."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Implement ONLY the approved plan, subject to current permissions/mode. Inspect touched code paths, preserve interfaces, write or update necessary tests, run validation, and report factual results. Stop on significant new architecture or data-risk discoveries so the parent can revise the plan and obtain any needed re-approval. No edits before approval and no Plan-mode bypass.
+"""
